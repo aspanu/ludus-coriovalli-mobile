@@ -77,6 +77,16 @@ export function opponent(side) {
   return side === SIDES.HOUND ? SIDES.HARE : SIDES.HOUND;
 }
 
+export function compareHareScores(scores) {
+  if (scores.length < 2) return null;
+  const [first, second] = scores;
+  if (first.moves === second.moves) return { winner: null, tied: true };
+  return {
+    winner: first.moves > second.moves ? first.competitor : second.competitor,
+    tied: false,
+  };
+}
+
 export function positionKey(pieces, currentPlayer) {
   const positions = Object.entries(pieces)
     .sort(([a], [b]) => a.localeCompare(b))
@@ -273,4 +283,3 @@ export function chooseCpuMove(game, difficulty = game.difficulty) {
 
   return bestMoves[Math.floor(Math.random() * bestMoves.length)];
 }
-

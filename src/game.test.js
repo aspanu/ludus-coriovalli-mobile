@@ -7,6 +7,7 @@ import {
   NODES,
   SIDES,
   chooseCpuMove,
+  compareHareScores,
   commitMove,
   createGame,
   getLegalDestinations,
@@ -40,4 +41,20 @@ test("CPU always chooses a legal move", () => {
   const move = chooseCpuMove(afterHound, "MEDIUM");
   assert.ok(move);
   assert.ok(getLegalDestinations(move.pieceId, afterHound.pieces).includes(move.toNode));
+});
+
+test("the longer Hare round wins the two-round match", () => {
+  const result = compareHareScores([
+    { competitor: "CPU", moves: 21 },
+    { competitor: "You", moves: 29 },
+  ]);
+  assert.deepEqual(result, { winner: "You", tied: false });
+});
+
+test("equal Hare survival scores produce a tied match", () => {
+  const result = compareHareScores([
+    { competitor: "Player 2", moves: 50 },
+    { competitor: "Player 1", moves: 50 },
+  ]);
+  assert.deepEqual(result, { winner: null, tied: true });
 });

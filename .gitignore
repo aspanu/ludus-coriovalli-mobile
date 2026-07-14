@@ -4,5 +4,6 @@ dist/
 .npm-cache/
 .npmrc
 qa/
+design-qa.md
 AGENTS.md
 src/assets/*-chroma.png

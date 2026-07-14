@@ -11,9 +11,10 @@ The original web experience inspired a more phone-friendly pass. This implementa
 - Responsive 390 × 844 primary play surface
 - Player vs. CPU and local two-player modes
 - Easy, medium, and hard CPU levels powered by local alpha–beta search
-- Play as either Hounds or Hares
+- Two-round matches automatically swap sides so each competitor plays the Hares once
 - Exact 20-node board topology with detached outer corners
-- Large accessible legal-move targets
+- Instant tap-to-move plus forgiving pointer drag-and-drop
+- Large, high-contrast legal-move targets
 - Move history, concise rules, keyboard focus states, and reduced-motion support
 - No account, backend, tracking, or network request during play
 
@@ -32,7 +33,7 @@ npm run check
 
 ## Game rules
 
-Players alternate moving one piece to an adjacent empty node along a connecting line. The Hounds win when the Hares have no legal move. The Hares win by surviving 50 moves or by repeating the same position three times.
+Players alternate moving one piece to an adjacent empty node along a connecting line. The Hounds win when the Hares have no legal move. The Hares win by surviving 50 moves or by repeating the same position three times. A match contains two rounds with sides swapped; the competitor whose Hare round lasts longer wins the match.
 
 ## Technology
 
@@ -41,4 +42,3 @@ React 19, Vite, Phosphor Icons, generated custom piece marks, and a small framew
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
