@@ -2,6 +2,10 @@
 
 A mobile-first, open source web implementation of Ludus Coriovalli: four Hounds try to trap two Hares on a compact reconstructed Roman game board.
 
+<p align="center">
+  <img src="docs/game-mobile.jpg" width="390" alt="Ludus Coriovalli mobile game showing Hounds, Hares, a highlighted legal move, the two-round status, and bottom controls" />
+</p>
+
 ## Why this version
 
 The original web experience inspired a more phone-friendly pass. This implementation keeps the game in view, removes the blocking launch screen, uses large thumb targets, and makes legal moves impossible to miss.
